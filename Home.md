@@ -4,7 +4,7 @@
 * SOCKET -> Current Client Socket
 * LASTCONNECTIONTIME -> Client Connection Time
 * CLOSEDSTATE -> Client Closing Status (Forcibly/Normal)
-* PROCESS -> Is there process or no (0/1)
+* PROCESS -> Is there process or no (1/0)
 
 # Main Project;
 
