@@ -19,7 +19,7 @@ using fuzzyControl.Server;
 using System.Net;
 using System.Net.Sockets;
 
-namespace TT
+namespace Server
 {
     class Program
     {
