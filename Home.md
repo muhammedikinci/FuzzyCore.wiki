@@ -32,9 +32,6 @@ namespace Server
             {
                 Console.WriteLine("Started");
             }
-            UserOperations op = new UserOperations();
-            User CurrentUser = op.Get("muhammed", "1357911");
-            message.Write(CurrentUser.permission, ConsoleMessage.MessageType.ERROR);
             Console.ReadLine();
         }
     }
