@@ -25,8 +25,16 @@ namespace Server
     {
         static void Main(string[] args)
         {
-            Listener L = new Listener(new IPEndPoint(IPAddress.Any, 111));
-            Console.WriteLine("Started");
+            ConsoleMessage message = new ConsoleMessage();
+            FuzzyServer Server = new FuzzyServer(new IPEndPoint(IPAddress.Any, 111));
+            Server.startListen();
+            if (Server.socketState)
+            {
+                Console.WriteLine("Started");
+            }
+            UserOperations op = new UserOperations();
+            User CurrentUser = op.Get("muhammed", "1357911");
+            message.Write(CurrentUser.permission, ConsoleMessage.MessageType.ERROR);
             Console.ReadLine();
         }
     }
