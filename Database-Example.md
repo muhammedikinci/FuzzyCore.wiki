@@ -7,11 +7,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using fuzzyControl.Server;
+using FuzzyCore.Server;
+using FuzzyCore.Database;
+using FuzzyCore.Database.Models;
 using System.Net;
 using System.Net.Sockets;
 
-namespace Server
+namespace TT
 {
     class Program
     {
@@ -24,12 +26,21 @@ namespace Server
             {
                 Console.WriteLine("Started");
             }
-            UserOperations op = new UserOperations();
+            dataBase db = new dataBase(dataBase.databases.MONGODB, "NetworkApp");
+            UserOperations op = new UserOperations(db);
             User CurrentUser = op.Get("muhammed", "1357911");
-            message.Write(CurrentUser.permission, ConsoleMessage.MessageType.ERROR);
+            if (CurrentUser.permission != "FAIL")
+            {
+                message.Write(CurrentUser.name, ConsoleMessage.MessageType.SUCCESS);
+            }
+            else
+            {
+                message.Write(CurrentUser.permission, ConsoleMessage.MessageType.ERROR);
+            }
             Console.ReadLine();
         }
     }
 }
+
 
 ```
