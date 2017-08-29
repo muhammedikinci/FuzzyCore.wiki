@@ -34,17 +34,6 @@ namespace Test
             {
                 Console.WriteLine("Started");
             }
-            dataBase db = new dataBase(dataBase.databases.MONGODB, "NetworkApp");
-            UserOperations op = new UserOperations(db);
-            User CurrentUser = op.Get("muhammed", "1357911");
-            if (CurrentUser.permission != "FAIL")
-            {
-                message.Write(CurrentUser.name, ConsoleMessage.MessageType.SUCCESS);
-            }
-            else
-            {
-                message.Write(CurrentUser.permission, ConsoleMessage.MessageType.ERROR);
-            }
             Console.ReadLine();
         }
     }
