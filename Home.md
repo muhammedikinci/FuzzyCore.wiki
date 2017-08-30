@@ -1,11 +1,3 @@
-# Fuzzy Core
-
-> Client Class
-* SOCKET -> Current Client Socket
-* LASTCONNECTIONTIME -> Client Connection Time
-* CLOSEDSTATE -> Client Closing Status (Forcibly/Normal)
-* PROCESS -> Is there process or no (1/0)
-
 # Main Project;
 
 ```c#
@@ -29,6 +21,12 @@ namespace TT
         {
             ConsoleMessage message = new ConsoleMessage();
             FuzzyServer Server = new FuzzyServer(new IPEndPoint(IPAddress.Any, 222));
+            Server.AcceptTask = new Action<Client>((Client cl) =>
+            {
+                Console.WriteLine(cl.ID);
+                Console.WriteLine(cl.LASTCONNECTIONTIME);
+                Console.WriteLine(cl.SOCKET.RemoteEndPoint);
+            });
             Server.ReceiverTask = new Action<string, Client>((string str, Client cl) => {
                 Console.WriteLine(cl.ID);
                 Console.WriteLine(cl.LASTCONNECTIONTIME);
@@ -54,6 +52,7 @@ namespace TT
         }
     }
 }
+
 
 
 ```
