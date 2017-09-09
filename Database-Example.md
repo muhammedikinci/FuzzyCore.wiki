@@ -8,7 +8,10 @@ namespace DatabaseExample
     {
         dataBase db = new dataBase(dataBase.databases.MONGODB, "NetworkApp");
         db.init();
-        var collection = db.Mongodb.monData.GetCollection<User>("Users");
+        if (db.Mongodb.MongoInıt)
+        {
+            var collection = db.Mongodb.monData.GetCollection<User>("Users");
+        }
     }
 }
 
